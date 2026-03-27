@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import rclpy
 import random
 from rclpy.node import Node
@@ -18,3 +19,13 @@ class SensorPublisher(Node):
         msg.sensor_name = 'temp_01'
         msg.temperature = random.uniform(20.0, 45.0)
         self.pub.publish(msg)
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SensorPublisher()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
