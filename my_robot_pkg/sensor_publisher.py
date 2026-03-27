@@ -1,0 +1,20 @@
+import rclpy
+import random
+from rclpy.node import Node
+from my_robot_pkg.msg import SensorData
+ 
+class SensorPublisher(Node):
+    PUBLISH_HZ = 2.0
+
+    def __init__(self):
+        super().__init__('sensor_pub')
+        self.pub = self.create_publisher(
+            SensorData, 'sensor_topic', 10)
+        period = 1.0 / self.PUBLISH_HZ
+        self.timer = self.create_timer(period, self.cb)
+ 
+    def cb(self):
+        msg = SensorData()
+        msg.sensor_name = 'temp_01'
+        msg.temperature = random.uniform(20.0, 45.0)
+        self.pub.publish(msg)
