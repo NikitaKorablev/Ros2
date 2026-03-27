@@ -13,7 +13,7 @@ find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/SensorData.msg"
-  # "srv/ComputeDistance.srv"
+  "srv/ComputeDistance.srv"
   # "action/Navigate.action"
 )
 
@@ -22,8 +22,8 @@ ament_export_dependencies(rosidl_default_runtime)
 install(PROGRAMS
   my_robot_pkg/sensor_publisher.py
   my_robot_pkg/sensor_subscriber.py
-  # my_robot_pkg/distance_server.py
-  # my_robot_pkg/distance_client.py
+  my_robot_pkg/distance_server.py
+  my_robot_pkg/distance_client.py
   # my_robot_pkg/navigate_server.py
   # my_robot_pkg/navigate_client.py
 
