@@ -1,2 +1,0 @@
-Invoking command in '/home/repos/Ros2/build/my_robot_pkg': /usr/bin/cmake /home/repos/Ros2 -DCMAKE_INSTALL_PREFIX=/home/repos/Ros2/install/my_robot_pkg
-Invoked command in '/home/repos/Ros2/build/my_robot_pkg' returned '1': /usr/bin/cmake /home/repos/Ros2 -DCMAKE_INSTALL_PREFIX=/home/repos/Ros2/install/my_robot_pkg
